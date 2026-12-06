@@ -1760,7 +1760,22 @@
       }
     });
 
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      try { showToast("🎉 ホーム画面に追加したよ！"); } catch (e) {}
+    });
+
     async function addToHomeScreen() {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+        alert("もうホーム画面のアプリとして開いているよ！");
+        return;
+      }
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         const { outcome } = await deferredInstallPrompt.userChoice;
