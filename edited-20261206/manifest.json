@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "FF14タイムライン 編集版",
+  "short_name": "FF14 編集版",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#030a14",
+  "theme_color": "#030a14",
+  "description": "FF14レイド・絶妖星乱舞 タイムライン読み上げコールタイマー",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "scope": "./"
+}
