@@ -1622,6 +1622,8 @@
     <div class="time-large" id="displayTime">00:00.0</div>
     <div class="next-countdown" id="nextCountdownText">次のコールまで: --</div>
     <div class="next-call" id="nextCallText">待機中 (スタートで開始)</div>
+    <p id="voiceUnavailable" hidden>音声を使うには、ChromeかSafariで開いてね。</p>
+    <p id="storageUnavailable" hidden>ここでの編集はページを閉じると消えるよ。保存するには、ChromeかSafariで開いてね。</p>
     </div>
     <div class="offset-side offset-plus">
       <button class="btn-offset" onclick="adjustOffset(1.0)" title="1秒進める">+1秒</button>
@@ -1779,7 +1781,7 @@
     // ==========================================
     // タイマースタートボタン ＆ 秒数ステッパー制御
     // ==========================================
-    let lastTimerToggleTime = 0;
+    let lastTimerToggleTime = -Infinity;
     let isPaused = false;
 
     function updateTimerButtonState() {
@@ -5111,11 +5113,21 @@
     }
     PRESETS.full = [{"time":15.3,"name":"ばりばりルインガ","call":"タンクバスター　扇誘導","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":18.4,"name":"ばりばりルインガ","call":"ばりばりルインガ。扇誘導","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":29,"name":"神々の像","call":"ボス　と　床の玉確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":34.9,"name":"波動弾","call":"波動弾。ノックバック","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":37.2,"name":"ひろげるブリザガ","call":"ひろげるブリザガ。ボスから離れる","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":38,"name":"めらめらファイガ","call":"めらめらファイガ。動かない","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":42.2,"name":"波動砲","call":"波動砲　塔踏み　準備","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":44.4,"name":"つぎつぎトラップ","call":"つぎつぎトラップ。設置注意","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":45.9,"name":"爆発","call":"つぎつぎデバフ　確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":49.5,"name":"つぎつぎトラップ","call":"つぎつぎデバフ　確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":53.5,"name":"ひろげるブリザガ / もりもりサンダガ","call":"ひろげるブリザガ / もりもりサンダガ","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":62.6,"name":"裁きの光","call":"全体大ダメージ後にハイパードライブ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":65.7,"name":"ハイパードライブ","call":"ハイパードライブ。タンク強攻撃","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":69.9,"name":"ハイパードライブ","call":"ハイパードライブ。タンク強攻撃","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":80.1,"name":"神々の像","call":"線とボスの玉確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":87.3,"name":"ひろげるブリザガ / 重力弾","call":"ひろげるブリザガ / 重力弾","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":91.3,"name":"岩石弾","call":"岩石弾","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":97.2,"name":"ばりばりルインガ","call":"タンクバスター　扇誘導","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":100.3,"name":"ばりばりルインガ","call":"ばりばりルインガ。扇誘導","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":101.1,"name":"重力波 / 撲殺の神気","call":"線と像確認　","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":105.8,"name":"重力弾","call":"重力弾","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":109.8,"name":"岩石弾","call":"像を確認　","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":114.3,"name":"重力波 / 撲殺の神気","call":"重力波 / 撲殺の神気","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":118.1,"name":"つぎつぎトラップ","call":"つぎつぎデバフ　確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":132.3,"name":"裁きの光","call":"全体大ダメージ後にハイパードライブ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":135.4,"name":"ハイパードライブ","call":"ハイパードライブ。タンク強攻撃","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":139.6,"name":"ハイパードライブ","call":"ハイパードライブ。タンク強攻撃","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":151.5,"name":"ずびずばテレポ","call":"矢印設置位置確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":159.3,"name":"ずびずばテレポ","call":"テレポ。ボス位置確認","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":162.3,"name":"ずびずばテレポ","call":"テレポ。ボス位置確認","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":163.5,"name":"神々の像","call":"神々の像。像ギミック注意","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":167.7,"name":"つぎつぎトラップ","call":"つぎつぎデバフ確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":173.4,"name":"睡魔の神気 / 聖母の神気","call":"像を確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":186.4,"name":"アヴェ・マリア / 惰眠の神気 / もりもりサンダガ","call":"所定の位置で見る見ない","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":187.1,"name":"めらめらファイガ","call":"めらめらファイガ。動かない","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":220.1,"name":"終末の双腕","call":"終末のそうわん","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":235.3,"name":"ミッシング","call":"ミッシング。全体大ダメージ、軽減！","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":248.6,"name":"光の波動","call":"一回目。着弾","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":true},"phaseHint":false},{"time":249.2,"name":"スペルハザード・ドライブ / スペルハザード・スキャッター / スペルハザード・ウェーブ","call":"スペルハザード・ドライブ / スペルハザード・スキャッター / スペルハザード・ウェーブ","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":257.9,"name":"未来の終焉","call":"未来の終焉。頭割り・散開","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":258.6,"name":"光の波動","call":"二回目。着弾","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":true},"phaseHint":false},{"time":259.3,"name":"スペルハザード・スキャッター / スペルハザード・ウェーブ","call":"スペルハザード・スキャッター / スペルハザード・ウェーブ","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":269.6,"name":"光の波動","call":"三回目。着弾","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":true},"phaseHint":false},{"time":270.3,"name":"スペルハザード・ドライブ / スペルハザード・スキャッター / スペルハザード・ウェーブ","call":"スペルハザード・ドライブ / スペルハザード・スキャッター / スペルハザード・ウェーブ","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":278.9,"name":"未来の終焉","call":"未来の終焉。頭割り・散開","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":279.6,"name":"光の波動","call":"四回目。着弾","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":true},"phaseHint":false},{"time":280.2,"name":"スペルハザード・スキャッター / スペルハザード・ウェーブ","call":"スペルハザード・スキャッター / スペルハザード・ウェーブ","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":290.6,"name":"光の波動","call":"五回目。着弾","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":true},"phaseHint":false},{"time":291.3,"name":"スペルハザード・ドライブ / スペルハザード・スキャッター / スペルハザード・ウェーブ","call":"スペルハザード・ドライブ / スペルハザード・スキャッター / スペルハザード・ウェーブ","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":300,"name":"未来の終焉","call":"未来の終焉。頭割り・散開","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":300.7,"name":"未来の終焉 / 光の波動","call":"六回目。着弾","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":true},"phaseHint":false},{"time":301.3,"name":"スペルハザード・スキャッター / スペルハザード・ウェーブ","call":"スペルハザード・スキャッター / スペルハザード・ウェーブ","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":311.7,"name":"光の波動","call":"七回目。着弾","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":true},"phaseHint":false},{"time":312.3,"name":"スペルハザード・ドライブ / スペルハザード・スキャッター / スペルハザード・ウェーブ","call":"スペルハザード・ドライブ / スペルハザード・スキャッター / スペルハザード・ウェーブ","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":321,"name":"未来の終焉","call":"未来の終焉。頭割り・散開","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":321.8,"name":"未来の終焉 / 光の波動","call":"八回目。着弾　北に集合忘れない","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":true},"phaseHint":false},{"time":322.4,"name":"スペルハザード・スキャッター / スペルハザード・ウェーブ","call":"スペルハザード・スキャッター / スペルハザード・ウェーブ","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":341.7,"name":"裁きの光","call":"全体大ダメージ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":352.9,"name":"トライン","call":"中央で一回目のトライン確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":360.1,"name":"破壊の翼","call":"反面確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":365.8,"name":"トライン","call":"最初のトラインをみて！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":369.8,"name":"トライン","call":"はしれ！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":370.3,"name":"破壊の翼","call":"破壊の翼。両翼安置へ","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":377.3,"name":"終末の双腕","call":"終末のそうわん","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":386.8,"name":"ずんずんエアロガ","call":"ずんずんエアロガ","enabled":false,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":424.4,"name":"再構築","call":"再構築","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":427.5,"name":"Chaos / Exdeath","call":"Chaos / Exdeath","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":430.6,"name":"決戦","call":"決戦","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":450,"name":"バウル・オブ・アゴニー","call":"バウル・オブ・アゴニー","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":469.2,"name":"サンダガ","call":"サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":470.2,"name":"ほのお / つなみ","call":"ほのお / つなみ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":471.9,"name":"たつまき","call":"たつまき","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":478.4,"name":"サンダガ","call":"サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":481.5,"name":"サンダガ","call":"サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":490,"name":"トランス","call":"トランス","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":491.2,"name":"ホリゾンタルインプロージョン / ヴァーティカルインプロージョン","call":"ホリゾンタルインプロージョン / ヴァーティカルインプロージョン","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":492,"name":"衝撃波","call":"衝撃波","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":497.2,"name":"ほのお / つなみ","call":"ほのお / つなみ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":498.9,"name":"たつまき","call":"たつまき","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":507.3,"name":"アルテマブラスター","call":"アルテマブラスター。全体軽減","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":511.4,"name":"アルテマブラスター / アンブラスマッシュ","call":"アルテマブラスター / アンブラスマッシュ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":513.3,"name":"アルテマブラスター","call":"アルテマブラスター。全体軽減","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":514.4,"name":"真空波","call":"真空波","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":515.3,"name":"アルテマブラスター","call":"アルテマブラスター。全体軽減","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":518.3,"name":"たつまき","call":"たつまき","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":519.3,"name":"アルテマブラスター","call":"アルテマブラスター。全体軽減","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":519.7,"name":"エーテルリンク","call":"エーテルリンク","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":521.4,"name":"アルテマブラスター","call":"アルテマブラスター。全体軽減","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":537,"name":"サンダガ","call":"サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":540,"name":"サンダガ","call":"サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":544.9,"name":"決戦","call":"決戦","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":554.2,"name":"サンダガ","call":"サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":556,"name":"マキシマム","call":"マキシマム","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":557.2,"name":"サンダガ","call":"サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":574.6,"name":"びんびんビンタ","call":"びんびんビンタ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":578,"name":"重衝撃 / 衝撃波 / びんびんビンタ","call":"重衝撃 / 衝撃波 / びんびんビンタ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":578.3,"name":"ブラックホール","call":"ブラックホール","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":585.5,"name":"エーテルリンク","call":"エーテルリンク","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":595.7,"name":"サンダガ","call":"サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":598.7,"name":"サンダガ","call":"サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":603.8,"name":"ダミングイーディクト","call":"ダミングイーディクト","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":605,"name":"びんびんビンタ","call":"びんびんビンタ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":608.4,"name":"重衝撃 / 衝撃波 / びんびんビンタ","call":"重衝撃 / 衝撃波 / びんびんビンタ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":631.1,"name":"ダミングイーディクト","call":"ダミングイーディクト","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":631.4,"name":"ありのままのボクチン","call":"ありのままのボクチン","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":636.9,"name":"サンダガ","call":"サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":640,"name":"サンダガ","call":"サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":652.3,"name":"エーテルリンク","call":"エーテルリンク","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":671.5,"name":"ホリゾンタルインプロージョン / ヴァーティカルインプロージョン / ホワイトホール","call":"ホリゾンタルインプロージョン / ヴァーティカルインプロージョン / ホワイトホール","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":672.2,"name":"衝撃波","call":"衝撃波","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":673,"name":"びんびんビンタ","call":"びんびんビンタ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":674.3,"name":"衝撃波 / びんびんビンタ","call":"衝撃波 / びんびんビンタ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":675,"name":"びんびんビンタ","call":"びんびんビンタ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":676.3,"name":"重衝撃 / 衝撃波 / びんびんビンタ","call":"重衝撃 / 衝撃波 / びんびんビンタ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":689.3,"name":"ありのままのボクチン","call":"ありのままのボクチン","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":699.7,"name":"ブリザガ","call":"ブリザガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":702.8,"name":"ブリザガ","call":"ブリザガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":703.6,"name":"どんどこ地団駄","call":"どんどこ地団駄。距離減衰・外周へ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":705.3,"name":"着弾せよ / どんどこ地団駄","call":"着弾せよ / どんどこ地団駄","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":705.8,"name":"ブリザガ","call":"ブリザガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":706.6,"name":"どんどこ地団駄","call":"どんどこ地団駄。距離減衰・外周へ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":710.7,"name":"着弾せよ","call":"着弾せよ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":714.1,"name":"ブリザガ","call":"ブリザガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":715.4,"name":"突出せよ","call":"突出せよ","phaseHint":true,"enabled":true,"fx":{"timer":false,"vibrate":true,"phase":true,"cheat":false}},{"time":812.1,"name":"おちょくりソウル","call":"おちょくりソウル","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":821.6,"name":"ひろげるブリザガ / もりもりサンダガ","call":"ひろげるブリザガ / もりもりサンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":826,"name":"グランドクロス","call":"グランドクロス。デバフ確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":831.1,"name":"ほのお / つなみ","call":"ほのお / つなみ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":836.8,"name":"ひろげるブリザガ / もりもりサンダガ","call":"ひろげるブリザガ / もりもりサンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":841.1,"name":"グランドクロス","call":"グランドクロス。デバフ確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":846.2,"name":"ほのお / つなみ","call":"ほのお / つなみ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":851.9,"name":"ひろげるブリザガ / もりもりサンダガ","call":"ひろげるブリザガ / もりもりサンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":856,"name":"グランドクロス","call":"グランドクロス。デバフ確認","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":868.1,"name":"無の氾濫","call":"無の氾濫","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":868.6,"name":"死者の暗黒光 / 生死の境界 / 生者の暗黒光","call":"死者の暗黒光 / 生死の境界 / 生者の暗黒光","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":872.5,"name":"デスサージ","call":"デスサージ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":877.1,"name":"マジックチャージ","call":"マジックチャージ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":885.3,"name":"もりもりサンダガ","call":"もりもりサンダガ。足元安置","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":895.5,"name":"どきどきアルテマ","call":"どきどきアルテマ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":903.5,"name":"ひろげるブリザガ","call":"ひろげるブリザガ。ボスから離れる","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":916.9,"name":"マジックアウト","call":"マジックアウト","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":921.9,"name":"ひろげるブリザガ / もりもりサンダガ","call":"ひろげるブリザガ / もりもりサンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":934.7,"name":"どきどきアルテマ","call":"どきどきアルテマ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":972.7,"name":"連続アルテマ","call":"連続アルテマ。全体連打、軽減！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":975.9,"name":"連続アルテマ","call":"連続アルテマ。全体連打、軽減！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":978.7,"name":"魔撃","call":"魔撃","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":981.8,"name":"魔撃","call":"魔撃","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":985,"name":"魔撃","call":"魔撃","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":990.3,"name":"フラッド","call":"フラッド","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":991.4,"name":"カオティックフラッド / フラッド","call":"カオティックフラッド / フラッド","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":994.2,"name":"カオティックフラッド","call":"カオティックフラッド","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":994.4,"name":"フラッド","call":"フラッド","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1003.4,"name":"狂気のオーケストラ","call":"狂気のオーケストラ。軽減フル！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1004.3,"name":"フレア / ホーリー","call":"フレア / ホーリー","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1006.5,"name":"狂気のオーケストラ","call":"狂気のオーケストラ。軽減フル！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1007.4,"name":"カオティックフレア / ホーリー","call":"カオティックフレア / ホーリー","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1010.9,"name":"カオティックホーリー / フレアディフュージョン","call":"カオティックホーリー / フレアディフュージョン","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1015.6,"name":"魔撃","call":"魔撃","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1018.7,"name":"魔撃","call":"魔撃","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1025.1,"name":"スリースターズ","call":"スリースターズ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1033.6,"name":"二択のカタストロフ","call":"二択のカタストロフ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1034.3,"name":"ブリザガ / ファイガ / クエイク / サンダガ / トルネド","call":"ブリザガ / ファイガ / クエイク / サンダガ / トルネド","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1035.3,"name":"スターダスト・ブリザガ / スターダスト・ファイガ / スターダスト・サンダガ","call":"スターダスト・ブリザガ / スターダスト・ファイガ / スターダスト・サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1040.2,"name":"ブリザガ / ファイガ / サンダガ","call":"ブリザガ / ファイガ / サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1041.2,"name":"スターダスト・ブリザガ / スターダスト・ファイガ / スターダスト・サンダガ","call":"スターダスト・ブリザガ / スターダスト・ファイガ / スターダスト・サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1045.7,"name":"二択のカタストロフ","call":"二択のカタストロフ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1046.2,"name":"ブリザガ / ファイガ / サンダガ","call":"ブリザガ / ファイガ / サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1046.5,"name":"クエイク / トルネド","call":"クエイク / トルネド","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1047.3,"name":"スターダスト・ブリザガ / スターダスト・ファイガ / スターダスト・サンダガ","call":"スターダスト・ブリザガ / スターダスト・ファイガ / スターダスト・サンダガ","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1054.5,"name":"連続アルテマ","call":"連続アルテマ。全体連打、軽減！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1057.7,"name":"連続アルテマ","call":"連続アルテマ。全体連打、軽減！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1060.5,"name":"魔撃","call":"魔撃","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1063.7,"name":"魔撃","call":"魔撃","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1095.4,"name":"狂気のオーケストラ","call":"狂気のオーケストラ。軽減フル！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1096.4,"name":"フレア / ホーリー","call":"フレア / ホーリー","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1097,"name":"カオティックホーリー","call":"カオティックホーリー","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1098.6,"name":"狂気のオーケストラ","call":"狂気のオーケストラ。軽減フル！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1099.5,"name":"カオティックフレア / ホーリー","call":"カオティックフレア / ホーリー","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1103.1,"name":"カオティックホーリー / フレアディフュージョン","call":"カオティックホーリー / フレアディフュージョン","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1107.7,"name":"魔撃","call":"魔撃","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1110.8,"name":"魔撃","call":"魔撃","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1113.9,"name":"魔撃","call":"魔撃","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1125.2,"name":"ミッシング","call":"ミッシング。全体大ダメージ、軽減！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1130.3,"name":"ミッシング / ミッシング・ボンド / ミッシング・グラウンド","call":"ミッシング / ミッシング・ボンド / ミッシング・グラウンド","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1133.3,"name":"ミッシング","call":"ミッシング。全体大ダメージ、軽減！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1138.4,"name":"ミッシング / ミッシング・ボンド / ミッシング・グラウンド","call":"ミッシング / ミッシング・ボンド / ミッシング・グラウンド","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1141.5,"name":"ミッシング","call":"ミッシング。全体大ダメージ、軽減！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1146.6,"name":"ミッシング / ミッシング・ボンド / ミッシング・グラウンド","call":"ミッシング / ミッシング・ボンド / ミッシング・グラウンド","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1149.7,"name":"ミッシング","call":"ミッシング。全体大ダメージ、軽減！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1154.7,"name":"ミッシング / ミッシング・ボンド / ミッシング・グラウンド","call":"ミッシング / ミッシング・ボンド / ミッシング・グラウンド","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false},{"time":1185.8,"name":"ミッシング・ゼロ","call":"ミッシングゼロ。時間切れ！","enabled":true,"fx":{"timer":false,"vibrate":false,"phase":false,"cheat":false},"phaseHint":false}];
 
+    const timelineStorage = (() => {
+      const memory = new Map();
+      const warn = () => { document.getElementById("storageUnavailable").hidden = false; };
+      return {
+        getItem(key) { if (memory.has(key)) return memory.get(key); try { return localStorage.getItem(key); } catch { warn(); return null; } },
+        setItem(key, value) { try { localStorage.setItem(key, value); memory.delete(key); } catch { warn(); memory.set(key, String(value)); } },
+        removeItem(key) { try { localStorage.removeItem(key); memory.delete(key); } catch { warn(); memory.set(key, null); } }
+      };
+    })();
+
     function loadSavedTimeline(key) {
       const base = JSON.parse(JSON.stringify(PRESETS[key]));
       base.forEach(normFx);
       try {
-        const raw = localStorage.getItem(`ff14v2edited20261206_timeline_${currentRaidId}_${key}`);
+        const raw = timelineStorage.getItem(`ff14v2edited20261206_timeline_${currentRaidId}_${key}`);
         if (raw) {
           const saved = JSON.parse(raw);
           if (Array.isArray(saved) && saved.length > 0) {
@@ -5159,7 +5171,7 @@
 
     function setPreCountdown(sec) {
       preCountdownSec = sec;
-      localStorage.setItem("ff14v2edited20261206_caller_precount", sec);
+      timelineStorage.setItem("ff14v2edited20261206_caller_precount", sec);
       if (!isRunning && !isPaused) {
         offsetSeconds = sec;
         updateDisplay(sec);
@@ -5228,6 +5240,8 @@
     }
 
     function applyRecommendedVoice() {
+      if (!hasSpeech()) return;
+
       settings.pitch = 1.0;
       settings.rate = 1.1;
       const voices = speechSynthesis.getVoices().filter(v => v.lang.replace("_", "-").toLowerCase().startsWith("ja"));
@@ -5239,13 +5253,21 @@
       document.getElementById("rateVal").textContent = settings.rate;
       const sel = document.getElementById("voiceSelect");
       if (settings.voiceURI) sel.value = settings.voiceURI;
-      localStorage.setItem("ff14v2edited20261206_caller_settings", JSON.stringify(settings));
+      timelineStorage.setItem("ff14v2edited20261206_caller_settings", JSON.stringify(settings));
       showToast("おすすめの自然な声にしました");
       speak("全体攻撃、軽減お願いします");
     }
 
     // 音声一覧取得
+    function hasSpeech() {
+      return Boolean(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === "function");
+    }
+
     function initVoices() {
+      if (!hasSpeech()) {
+        document.getElementById("voiceUnavailable").hidden = false;
+        return;
+      }
       const populate = () => {
         const voices = speechSynthesis.getVoices().filter(v => v.lang.replace("_", "-").toLowerCase().startsWith("ja"));
         voices.sort((a, b) => voiceScore(b) - voiceScore(a));
@@ -5254,7 +5276,7 @@
         // 未選択、または保存した声が今の端末に無い場合は、一番自然な声を自動で選ぶ
         if (voices.length && !voices.some(v => v.voiceURI === settings.voiceURI)) {
           settings.voiceURI = voices[0].voiceURI;
-          try { localStorage.setItem("ff14v2edited20261206_caller_settings", JSON.stringify(settings)); } catch (e) {}
+          try { timelineStorage.setItem("ff14v2edited20261206_caller_settings", JSON.stringify(settings)); } catch (e) {}
         }
         voices.forEach((v, i) => {
           const opt = document.createElement("option");
@@ -5326,7 +5348,7 @@
       hideCheat();
       clearInterval(timerInterval);
       clearWaveSpeech();
-      speechSynthesis.cancel();
+      window.speechSynthesis?.cancel();
       updateTimerButtonState();
       showToast("⏸ 一時停止したよ");
     }
@@ -5337,7 +5359,7 @@
       isPaused = false;
       clearInterval(timerInterval);
       clearWaveSpeech();
-      speechSynthesis.cancel();
+      window.speechSynthesis?.cancel();
       setPhaseGlow(false);
       setTimerGlow(false);
       hideCheat();
@@ -5492,13 +5514,13 @@
     const CHEAT_LAG_KEY = "ff14v2edited20261206_cheat_lag_default";
     function getCheatLeadDefault() {
       try {
-        const v = localStorage.getItem(CHEAT_LEAD_KEY);
+        const v = timelineStorage.getItem(CHEAT_LEAD_KEY);
         return v !== null && !isNaN(+v) ? Math.min(30, Math.max(0, Math.round(+v))) : CHEAT_SECONDS;
       } catch (e) { return CHEAT_SECONDS; }
     }
     function getCheatLagDefault() {
       try {
-        const v = localStorage.getItem(CHEAT_LAG_KEY);
+        const v = timelineStorage.getItem(CHEAT_LAG_KEY);
         return v !== null && !isNaN(+v) ? Math.min(30, Math.max(0, Math.round(+v))) : 0;
       } catch (e) { return 0; }
     }
@@ -5516,12 +5538,12 @@
     }
     function setDefaultCheatLead(val) {
       const v = Math.min(30, Math.max(0, Math.round(+val || 0)));
-      try { localStorage.setItem(CHEAT_LEAD_KEY, String(v)); } catch (e) {}
+      try { timelineStorage.setItem(CHEAT_LEAD_KEY, String(v)); } catch (e) {}
       showToast(`カンペの標準開始タイミングを着弾${v}秒前に設定したよ`);
     }
     function setDefaultCheatLag(val) {
       const v = Math.min(30, Math.max(0, Math.round(+val || 0)));
-      try { localStorage.setItem(CHEAT_LAG_KEY, String(v)); } catch (e) {}
+      try { timelineStorage.setItem(CHEAT_LAG_KEY, String(v)); } catch (e) {}
       showToast(v > 0 ? `カンペの標準終了タイミングを着弾${v}秒後に設定したよ` : "カンペの標準終了タイミングを着弾時に設定したよ");
     }
     function applyDefaultCheatTimingToAll() {
@@ -5567,11 +5589,11 @@
     // ---- 位置（上半分／下半分／全画面）----
     const CHEAT_POS_KEY = "ff14v2edited20261206_cheat_position";
     function getCheatPos() {
-      try { const s = localStorage.getItem(CHEAT_POS_KEY); return (s === "bottom" || s === "full") ? s : "top"; } catch (e) { return "top"; }
+      try { const s = timelineStorage.getItem(CHEAT_POS_KEY); return (s === "bottom" || s === "full") ? s : "top"; } catch (e) { return "top"; }
     }
     function setCheatPos(pos) {
       if (pos !== "top" && pos !== "bottom" && pos !== "full") pos = "top";
-      try { localStorage.setItem(CHEAT_POS_KEY, pos); } catch (e) {}
+      try { timelineStorage.setItem(CHEAT_POS_KEY, pos); } catch (e) {}
       applyCheatPosClass();
       const labelMap = { top: "上半分", bottom: "下半分", full: "全画面" };
       showToast("カンペの表示位置を「" + labelMap[pos] + "」にしたよ");
@@ -5622,7 +5644,7 @@
     const CHEAT_ZOOM_KEY = "ff14v2edited20261206_cheat_zoom";
     function cheatSavedView() {
       try {
-        const o = JSON.parse(localStorage.getItem(CHEAT_ZOOM_KEY) || "null");
+        const o = JSON.parse(timelineStorage.getItem(CHEAT_ZOOM_KEY) || "null");
         if (o && isFinite(o.z) && o.z >= 1 && o.z <= CHEAT_MAX_ZOOM && isFinite(o.cx) && isFinite(o.cy)) return o;
       } catch (e) {}
       return null;
@@ -5633,7 +5655,7 @@
       if (!v.nw || !v.sw) return;
       const s = v.fit * v.z;
       const o = { z: Math.round(v.z * 1000) / 1000, cx: ((v.sw / 2 - v.tx) / s) / v.nw, cy: ((v.sh / 2 - v.ty) / s) / v.nh };
-      try { localStorage.setItem(CHEAT_ZOOM_KEY, JSON.stringify(o)); } catch (e) {}
+      try { timelineStorage.setItem(CHEAT_ZOOM_KEY, JSON.stringify(o)); } catch (e) {}
     }
     // 枠の大きさと画像の大きさから、最初の置き方(枠にぴったり収める)を決める。resetZoom=false なら、今の拡大を保つ
     function cheatLayout(resetZoom) {
@@ -5826,7 +5848,7 @@
       const prev = it.cheatImg, prevFx = normFx(it).fx.cheat;
       it.cheatImg = url; it.fx.cheat = true;
       try {
-        localStorage.setItem(`ff14v2edited20261206_timeline_${currentRaidId}_${currentPresetKey}`, JSON.stringify(timeline));
+        timelineStorage.setItem(`ff14v2edited20261206_timeline_${currentRaidId}_${currentPresetKey}`, JSON.stringify(timeline));
       } catch (e) {
         if (prev) it.cheatImg = prev; else delete it.cheatImg;
         it.fx.cheat = prevFx;
@@ -5905,7 +5927,7 @@
       const a = getVoiceAudio(id);
       if (!a) return false;
       try {
-        speechSynthesis.cancel();
+        window.speechSynthesis?.cancel();
         a.pause(); a.currentTime = 0;
         const pr = a.play();
         if (pr && pr.catch) pr.catch(() => { if (fallbackText) speak(fallbackText); });
@@ -5923,6 +5945,7 @@
     }
 
     function dispatchCalls(wave, calls) {
+      if (!hasSpeech()) wave = 0;
       if (!wave && !calls.length) return;
       if (waveRun) {
         waveRun.pending.push({ wave, calls });
@@ -5936,7 +5959,7 @@
 
       const run = { timer: null, pending: [] };
       waveRun = run;
-      speechSynthesis.cancel();
+      window.speechSynthesis?.cancel();
       function sayPart(text, next) {
         const utter = makeUtterance(text);
         let finished = false;
@@ -5966,9 +5989,9 @@
     }
 
     function speak(text, isSilent = false) {
-      if (!text && !isSilent) return;
+      if (!hasSpeech() || (!text && !isSilent)) return;
       clearWaveSpeech();
-      speechSynthesis.cancel();
+      window.speechSynthesis?.cancel();
       speechSynthesis.speak(makeUtterance(text, isSilent));
     }
 
@@ -6279,7 +6302,7 @@
 
     function initRaidSelect() {
       // localStorageからユーザー追加レイドを読み込み
-      const savedCustom = localStorage.getItem("ff14v2edited20261206_caller_custom_raids");
+      const savedCustom = timelineStorage.getItem("ff14v2edited20261206_caller_custom_raids");
       if (savedCustom) {
         try {
           const customObj = JSON.parse(savedCustom);
@@ -6288,14 +6311,14 @@
       }
 
       // 保存された選択中レイドがあれば復元
-      const savedRaidId = localStorage.getItem("ff14v2edited20261206_caller_current_raid");
+      const savedRaidId = timelineStorage.getItem("ff14v2edited20261206_caller_current_raid");
       if (savedRaidId && allRaids[savedRaidId]) {
         currentRaidId = savedRaidId;
       }
 
             // 保存された名称変更があれば上書き反映
       try {
-        const customRenames = JSON.parse(localStorage.getItem("ff14v2edited20261206_caller_raid_names") || "{}");
+        const customRenames = JSON.parse(timelineStorage.getItem("ff14v2edited20261206_caller_raid_names") || "{}");
         Object.keys(customRenames).forEach(k => {
           if (allRaids[k]) {
             allRaids[k].name = customRenames[k];
@@ -6319,25 +6342,25 @@
         // localStorageに保存
         let customRenames = {};
         try {
-          customRenames = JSON.parse(localStorage.getItem("ff14v2edited20261206_caller_raid_names") || "{}");
+          customRenames = JSON.parse(timelineStorage.getItem("ff14v2edited20261206_caller_raid_names") || "{}");
         } catch(e) {}
         customRenames[currentRaidId] = trimmed;
-        localStorage.setItem("ff14v2edited20261206_caller_raid_names", JSON.stringify(customRenames));
+        timelineStorage.setItem("ff14v2edited20261206_caller_raid_names", JSON.stringify(customRenames));
 
         // カスタムレイド側も更新
         if (currentRaidId.startsWith("custom_")) {
           try {
-            const customOnly = JSON.parse(localStorage.getItem("ff14v2edited20261206_caller_custom_raids") || "{}");
+            const customOnly = JSON.parse(timelineStorage.getItem("ff14v2edited20261206_caller_custom_raids") || "{}");
             if (customOnly[currentRaidId]) {
               customOnly[currentRaidId].name = trimmed;
-              localStorage.setItem("ff14v2edited20261206_caller_custom_raids", JSON.stringify(customOnly));
+              timelineStorage.setItem("ff14v2edited20261206_caller_custom_raids", JSON.stringify(customOnly));
             }
           } catch(e) {}
         }
 
               // 保存された名称変更があれば上書き反映
       try {
-        const customRenames = JSON.parse(localStorage.getItem("ff14v2edited20261206_caller_raid_names") || "{}");
+        const customRenames = JSON.parse(timelineStorage.getItem("ff14v2edited20261206_caller_raid_names") || "{}");
         Object.keys(customRenames).forEach(k => {
           if (allRaids[k]) {
             allRaids[k].name = customRenames[k];
@@ -6366,7 +6389,7 @@
     function changeRaid(raidId) {
       if (!allRaids[raidId]) return;
       currentRaidId = raidId;
-      localStorage.setItem("ff14v2edited20261206_caller_current_raid", raidId);
+      timelineStorage.setItem("ff14v2edited20261206_caller_current_raid", raidId);
 
       // そのレイドの初期フェーズ（full、または最初のフェーズ）を読み込む
       const raid = allRaids[raidId];
@@ -6374,7 +6397,7 @@
       
       // PRESETS参照を現在のレイドに切り替え
       currentPresetKey = firstPhaseKey;
-      const savedTimeline = localStorage.getItem(`ff14v2edited20261206_timeline_${currentRaidId}_${firstPhaseKey}`);
+      const savedTimeline = timelineStorage.getItem(`ff14v2edited20261206_timeline_${currentRaidId}_${firstPhaseKey}`);
       if (savedTimeline) {
         try {
           timeline = JSON.parse(savedTimeline);
@@ -6447,11 +6470,11 @@
       Object.keys(allRaids).forEach(k => {
         if (k.startsWith("custom_")) customOnly[k] = allRaids[k];
       });
-      localStorage.setItem("ff14v2edited20261206_caller_custom_raids", JSON.stringify(customOnly));
+      timelineStorage.setItem("ff14v2edited20261206_caller_custom_raids", JSON.stringify(customOnly));
 
             // 保存された名称変更があれば上書き反映
       try {
-        const customRenames = JSON.parse(localStorage.getItem("ff14v2edited20261206_caller_raid_names") || "{}");
+        const customRenames = JSON.parse(timelineStorage.getItem("ff14v2edited20261206_caller_raid_names") || "{}");
         Object.keys(customRenames).forEach(k => {
           if (allRaids[k]) {
             allRaids[k].name = customRenames[k];
@@ -6471,7 +6494,7 @@
 
     function saveTimelineState() {
       try {
-        localStorage.setItem(`ff14v2edited20261206_timeline_${currentRaidId}_${currentPresetKey}`, JSON.stringify(timeline));
+        timelineStorage.setItem(`ff14v2edited20261206_timeline_${currentRaidId}_${currentPresetKey}`, JSON.stringify(timeline));
       } catch (e) {}
     }
 
@@ -6697,12 +6720,12 @@
 
     function resetCurrentPreset() {
       if (confirm("このフェーズのコール編集をすべて初期状態にリセットしますか？")) {
-        localStorage.removeItem(`ff14v2edited20261206_timeline_${currentRaidId}_${currentPresetKey}`);
+        timelineStorage.removeItem(`ff14v2edited20261206_timeline_${currentRaidId}_${currentPresetKey}`);
         if (PRESETS[currentPresetKey]) {
           timeline = JSON.parse(JSON.stringify(PRESETS[currentPresetKey]));
           renderTimelineList();
           
-      const savedPre = localStorage.getItem("ff14v2edited20261206_caller_precount");
+      const savedPre = timelineStorage.getItem("ff14v2edited20261206_caller_precount");
       if (savedPre !== null) {
         preCountdownSec = parseFloat(savedPre);
       }
@@ -6951,7 +6974,7 @@
 
     function changePreset(key) {
       if (PRESETS[key]) {
-        if (waveRun) { clearWaveSpeech(); speechSynthesis.cancel(); }
+        if (waveRun) { clearWaveSpeech(); window.speechSynthesis?.cancel(); }
         currentPresetKey = key;
         timeline = loadSavedTimeline(key);
         cheatSpokenSet.clear();
@@ -6959,7 +6982,7 @@
         hideCheat();
         renderTimelineList();
         
-      const savedPre = localStorage.getItem("ff14v2edited20261206_caller_precount");
+      const savedPre = timelineStorage.getItem("ff14v2edited20261206_caller_precount");
       if (savedPre !== null) {
         preCountdownSec = parseFloat(savedPre);
       }
@@ -7020,11 +7043,11 @@
       document.getElementById("pitchVal").textContent = settings.pitch;
       document.getElementById("rateVal").textContent = settings.rate;
 
-      localStorage.setItem("ff14v2edited20261206_caller_settings", JSON.stringify(settings));
+      timelineStorage.setItem("ff14v2edited20261206_caller_settings", JSON.stringify(settings));
     }
 
     function loadSettings() {
-      const saved = localStorage.getItem("ff14v2edited20261206_caller_settings");
+      const saved = timelineStorage.getItem("ff14v2edited20261206_caller_settings");
       if (saved) {
         try {
           const old = JSON.parse(saved);
@@ -7038,7 +7061,7 @@
         } catch (e) {}
       }
       
-      const savedPre = localStorage.getItem("ff14v2edited20261206_caller_precount");
+      const savedPre = timelineStorage.getItem("ff14v2edited20261206_caller_precount");
       if (savedPre !== null) {
         preCountdownSec = parseFloat(savedPre);
       }
