@@ -5802,7 +5802,7 @@
         activeCheat = item;
         if (hitNo >= 1 && hitNo <= 8 && !cheatSpokenSet.has(hitIdx)) {
           cheatSpokenSet.add(hitIdx);
-          waveCall = "次" + hitNo + "回目";
+          waveCall = "つぎ" + hitNo + "回目"; // 音声は「次」を「じ」と読むため、ひらがなで読ませる
         }
       } else if (cheatShownSrc) {
         hideCheat();
