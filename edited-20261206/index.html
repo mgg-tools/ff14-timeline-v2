@@ -1562,6 +1562,7 @@
 
     .fx-all-btn { margin-top: 4px; padding: 6px 8px; font-size: 0.78rem; background: #0d1117; color: #bae6fd; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
   </style>
+  <script src="recorded-audio.js?v=1" defer></script>
 </head>
 <body>
   <div class="cheat-overlay pos-top" id="cheatOverlay" role="dialog" aria-label="カンペ">
@@ -1622,7 +1623,9 @@
     <div class="time-large" id="displayTime">00:00.0</div>
     <div class="next-countdown" id="nextCountdownText">次のコールまで: --</div>
     <div class="next-call" id="nextCallText">待機中 (スタートで開始)</div>
-    <p id="voiceUnavailable" hidden>音声を使うには、ChromeかSafariで開いてね。</p>
+    <div><button type="button" class="phase-btn" onclick="testRecordedAudio()">音声を試す</button>
+      <small>VOICEVOX:春日部つむぎ</small></div>
+    <p id="recordedAudioStatus" hidden role="status"></p>
     <p id="storageUnavailable" hidden>ここでの編集はページを閉じると消えるよ。保存するには、ChromeかSafariで開いてね。</p>
     </div>
     <div class="offset-side offset-plus">
@@ -5264,10 +5267,7 @@
     }
 
     function initVoices() {
-      if (!hasSpeech()) {
-        document.getElementById("voiceUnavailable").hidden = false;
-        return;
-      }
+      if (!hasSpeech()) return;
       const populate = () => {
         const voices = speechSynthesis.getVoices().filter(v => v.lang.replace("_", "-").toLowerCase().startsWith("ja"));
         voices.sort((a, b) => voiceScore(b) - voiceScore(a));
@@ -5307,8 +5307,39 @@
       }
     }
 
-    function startTimer() {
-      speak("", true);
+    let startAudioTicket = null;
+
+    function audioStatus(text) {
+      const status = document.getElementById("recordedAudioStatus");
+      status.textContent = text;
+      status.hidden = !text;
+    }
+
+    async function testRecordedAudio() {
+      if (isRunning || startAudioTicket) return;
+      audioStatus("音声を準備中…");
+      if (await window.recordedAudio?.unlock() && window.recordedAudio.play("音声テストです")) {
+        audioStatus("音声テストを再生したよ。");
+      } else if (hasSpeech()) {
+        speak("音声テストです");
+        audioStatus("端末の読み上げで試したよ。");
+      } else {
+        audioStatus("この画面では音声を再生できないよ。ChromeかSafariで開いてね。");
+      }
+    }
+
+    async function startTimer() {
+      if (startAudioTicket) return;
+      speak(" ", true);
+      if (window.recordedAudio) {
+        const ticket = {};
+        startAudioTicket = ticket;
+        audioStatus("音声を準備中…");
+        const ready = await window.recordedAudio.unlock();
+        if (startAudioTicket !== ticket) return;
+        startAudioTicket = null;
+        audioStatus(ready ? "" : "収録音声を読み込めなかったよ。使える場合は端末の読み上げで鳴らすよ。");
+      }
       requestWakeLock();
 
       isRunning = true;
@@ -5348,17 +5379,21 @@
       hideCheat();
       clearInterval(timerInterval);
       clearWaveSpeech();
+      window.recordedAudio?.stop();
       window.speechSynthesis?.cancel();
       updateTimerButtonState();
       showToast("⏸ 一時停止したよ");
     }
 
     function resetTimer() {
+      startAudioTicket = null;
+      audioStatus("");
       dismissedCheat = null;
       isRunning = false;
       isPaused = false;
       clearInterval(timerInterval);
       clearWaveSpeech();
+      window.recordedAudio?.stop();
       window.speechSynthesis?.cancel();
       setPhaseGlow(false);
       setTimerGlow(false);
@@ -5945,6 +5980,8 @@
     }
 
     function dispatchCalls(wave, calls) {
+      if (wave && window.recordedAudio?.play(`wave:${wave}`)) wave = 0;
+      calls = calls.filter(call => call.voice || !window.recordedAudio?.play(call.text));
       if (!hasSpeech()) wave = 0;
       if (!wave && !calls.length) return;
       if (waveRun) {
@@ -5989,6 +6026,7 @@
     }
 
     function speak(text, isSilent = false) {
+      if (!isSilent && window.recordedAudio?.play(text)) return;
       if (!hasSpeech() || (!text && !isSilent)) return;
       clearWaveSpeech();
       window.speechSynthesis?.cancel();
@@ -6224,6 +6262,7 @@
       if (targetIdx < 0 || targetIdx >= phases.length) return;
 
       const targetPhase = phases[targetIdx];
+      window.recordedAudio?.stop();
       setPhaseGlow(false);
 
       // 通し（full）モードの場合
