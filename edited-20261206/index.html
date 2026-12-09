@@ -5146,11 +5146,19 @@
     function addTeleportCheat(list, key) {
       if (currentRaidId !== "kefka" || (key !== "full" && key !== "p1")) return list;
       const item = list.find(it => it && it.time === 151.5 && it.name === "ずびずばテレポ");
-      if (!item || item.teleportCheatInstalled || item.cheatImg) return list;
-      item.cheatImg = "./cheat-teleport-p1.png";
-      item.cheatLead = 3;
+      if (!item) return list;
+      const image = "./cheat-teleport-p1.png";
+      // Update the old default once while preserving personal images and timings.
+      if (item.teleportCheatInstalled === true) {
+        if (item.cheatImg === image && item.cheatLead === 3) item.cheatLead = 10;
+        item.teleportCheatInstalled = 2;
+        return list;
+      }
+      if (item.teleportCheatInstalled || item.cheatImg) return list;
+      item.cheatImg = image;
+      item.cheatLead = 10;
       item.cheatLag = 0;
-      item.teleportCheatInstalled = true;
+      item.teleportCheatInstalled = 2;
       normFx(item).fx.cheat = true;
       return list;
     }
