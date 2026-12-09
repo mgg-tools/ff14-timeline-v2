@@ -5149,16 +5149,19 @@
       if (!item) return list;
       const image = "./cheat-teleport-p1.png";
       // Update the old default once while preserving personal images and timings.
-      if (item.teleportCheatInstalled === true) {
-        if (item.cheatImg === image && item.cheatLead === 3) item.cheatLead = 10;
-        item.teleportCheatInstalled = 2;
+      if (item.teleportCheatInstalled === true || item.teleportCheatInstalled === 2) {
+        if (item.cheatImg === image) {
+          if (item.teleportCheatInstalled === true && item.cheatLead === 3) item.cheatLead = 10;
+          if (item.cheatLag === 0) item.cheatLag = 5;
+        }
+        item.teleportCheatInstalled = 3;
         return list;
       }
       if (item.teleportCheatInstalled || item.cheatImg) return list;
       item.cheatImg = image;
       item.cheatLead = 10;
-      item.cheatLag = 0;
-      item.teleportCheatInstalled = 2;
+      item.cheatLag = 5;
+      item.teleportCheatInstalled = 3;
       normFx(item).fx.cheat = true;
       return list;
     }
