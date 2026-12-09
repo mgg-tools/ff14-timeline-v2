@@ -5141,8 +5141,22 @@
       };
     })();
 
-    function loadSavedTimeline(key) {
-      const base = JSON.parse(JSON.stringify(PRESETS[key]));
+    let currentRaidId = "kefka";
+
+    function addTeleportCheat(list, key) {
+      if (currentRaidId !== "kefka" || (key !== "full" && key !== "p1")) return list;
+      const item = list.find(it => it && it.time === 151.5 && it.name === "ずびずばテレポ");
+      if (!item || item.teleportCheatInstalled || item.cheatImg) return list;
+      item.cheatImg = "./cheat-teleport-p1.png";
+      item.cheatLead = 3;
+      item.cheatLag = 0;
+      item.teleportCheatInstalled = true;
+      normFx(item).fx.cheat = true;
+      return list;
+    }
+
+    function loadSavedTimeline(key, preset = PRESETS[key]) {
+      const base = JSON.parse(JSON.stringify(preset || []));
       base.forEach(normFx);
       try {
         const raw = timelineStorage.getItem(`ff14v2edited20261206_timeline_${currentRaidId}_${key}`);
@@ -5151,11 +5165,11 @@
           if (Array.isArray(saved) && saved.length > 0) {
             saved.forEach(it => { if (it && it.phaseHint === undefined && !it.fx && it.name === "突出せよ") it.phaseHint = true; });
             saved.forEach(normFx);
-            return saved;
+            return addTeleportCheat(saved, key);
           }
         }
       } catch (e) {}
-      return base;
+      return addTeleportCheat(base, key);
     }
     // 連続アルテマからを P5 にする（元の P4 のデータを、連続アルテマの手前までと、そこから先に分ける）
     (function splitP5() {
@@ -5859,7 +5873,9 @@
         if (!src) continue;
         const lead = getCheatLeadFor(it);
         const lag = getCheatLagFor(it);
-        if (elapsed >= advanceAlert(it.time - lead) && elapsed < (it.time + lag)) {
+        // The supplied teleport card uses the lead measured from the displayed event time.
+        const start = it.teleportCheatInstalled ? it.time - lead : advanceAlert(it.time - lead);
+        if (elapsed >= start && elapsed < (it.time + lag)) {
           hitSrc = src;
           left = it.time - elapsed;
           item = it;
@@ -6086,7 +6102,6 @@
     };
 
     let allRaids = { ...DEFAULT_RAIDS };
-    let currentRaidId = "kefka";
 
     
     // ==========================================
@@ -6451,16 +6466,7 @@
       
       // PRESETS参照を現在のレイドに切り替え
       currentPresetKey = firstPhaseKey;
-      const savedTimeline = timelineStorage.getItem(`ff14v2edited20261206_timeline_${currentRaidId}_${firstPhaseKey}`);
-      if (savedTimeline) {
-        try {
-          timeline = JSON.parse(savedTimeline);
-        } catch(e) {
-          timeline = JSON.parse(JSON.stringify(raid.phases[firstPhaseKey]));
-        }
-      } else {
-        timeline = JSON.parse(JSON.stringify(raid.phases[firstPhaseKey] || []));
-      }
+      timeline = loadSavedTimeline(firstPhaseKey, raid.phases[firstPhaseKey]);
 
       resetTimer();
       renderTimelineList();
@@ -6776,7 +6782,7 @@
       if (confirm("このフェーズのコール編集をすべて初期状態にリセットしますか？")) {
         timelineStorage.removeItem(`ff14v2edited20261206_timeline_${currentRaidId}_${currentPresetKey}`);
         if (PRESETS[currentPresetKey]) {
-          timeline = JSON.parse(JSON.stringify(PRESETS[currentPresetKey]));
+          timeline = loadSavedTimeline(currentPresetKey);
           renderTimelineList();
           
       const savedPre = timelineStorage.getItem("ff14v2edited20261206_caller_precount");
